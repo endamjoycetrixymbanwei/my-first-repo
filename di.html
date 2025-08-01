@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+   <center> <div class="content">
+     <div class="box">
+        <h1 style="-webkit-text-fill-color: aliceblue;"><b><center>Digital clock</center></b></h1>
+     </div>
+     <center><div class="time">
+        <span id="hr">00</span>:
+        <span id="min">00</span>:
+        <span id="sec">00</span>
+     </div></center>
+
+     <button id="start">Start</button>
+     <button id="stop">stop</button>
+    </div>
+    </center>
+
+    <script>
+        let seconds =0;
+        let minutes=0
+        let hours=0
+
+        let interValId
+
+      function count(){
+            interValId =setInterval(()=>{
+                seconds+=1
+                if(seconds==60){
+                    minutes+=1
+                    seconds=0
+                }
+                if(minutes==60){
+                    hours+=1
+                    minutes=0
+                }
+                if(hours==24){
+                    hours=0
+                }
+
+                document.getElementById('sec').innerHTML=seconds
+                 document.getElementById('min').innerHTML=minutes
+                  document.getElementById('hr').innerHTML=hours
+
+            }, 1000)
+         }
+
+         function stopCount(){
+            clearInterval(interValId)
+         }
+
+         document.getElementById('start').addEventListener('click', count)
+            document.getElementById('stop').addEventListener('click', stopCount)
+
+    </script>
+</body>
+</html>
